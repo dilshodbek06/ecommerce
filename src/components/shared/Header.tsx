@@ -45,9 +45,12 @@ function Header() {
           <Button size={"icon-lg"} variant={"ghost"}>
             <Moon className="size-5" />
           </Button>
-          <Button size={"icon-lg"} variant={"ghost"}>
-            <Heart className="size-5" />
-          </Button>{" "}
+          <Link to={"/wishlist"}>
+            <Button size={"icon-lg"} variant={"ghost"}>
+              <Heart className="size-5" />
+            </Button>
+          </Link>
+
           <Button size={"icon-lg"} variant={"ghost"}>
             <ShoppingCart className="size-5" />
           </Button>

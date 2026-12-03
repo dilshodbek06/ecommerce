@@ -7,9 +7,19 @@ interface Props {
   imageUrl: string;
   categoryName: string;
   id: number;
+  isLiked: boolean;
+  addToWishlist: () => void;
 }
 
-function ProductCard({ categoryName, imageUrl, price, title, id }: Props) {
+function ProductCard({
+  categoryName,
+  imageUrl,
+  price,
+  title,
+  id,
+  isLiked,
+  addToWishlist,
+}: Props) {
   return (
     <div className="w-full max-w-sm h-fit overflow-hidden rounded-2xl border border-gray-200 bg-white">
       {/* Product Image */}
@@ -21,8 +31,14 @@ function ProductCard({ categoryName, imageUrl, price, title, id }: Props) {
         />
 
         {/* Wishlist Button */}
-        <button className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-600 hover:text-red-500">
-          <Heart size={20} />
+        <button
+          onClick={addToWishlist}
+          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white text-gray-600 hover:text-red-500"
+        >
+          <Heart
+            size={20}
+            className={`${isLiked ? "fill-red-500 text-red-500" : ""} `}
+          />
         </button>
       </div>
 

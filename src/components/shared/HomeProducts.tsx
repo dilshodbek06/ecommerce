@@ -6,10 +6,13 @@ import { BASE_URL } from "@/helpers";
 import { useEffect, useState } from "react";
 import type { Category, Product } from "@/types";
 import ProductCard from "./ProductCard";
+import { useWishlistContext } from "@/providers/WishlistProvider";
 
 function HomeProducts() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
+
+  const { addToWishlist, wishlist } = useWishlistContext();
 
   useEffect(() => {
     getProducts();
@@ -65,6 +68,10 @@ function HomeProducts() {
               title={item.title}
               price={item.price}
               categoryName={getCategoryName(item.categoryId)}
+              addToWishlist={() => addToWishlist(item)}
+              isLiked={
+                wishlist.filter((w) => w.product.id == item.id).length > 0
+              }
             />
           ))}
         </div>

@@ -318,5 +318,36 @@
       "id": 4
     }
   ],
-  "orders": []
+  "orders": [],
+  "wishlist": [
+    {
+      "product": {
+        "id": 1,
+        "title": "iPhone 15 Pro Max",
+        "imagesUrl": [
+          "https://images.unsplash.com/photo-1605236453806-6ff36851218e",
+          "https://images.unsplash.com/photo-1592750475338-74b7b21085ab"
+        ],
+        "categoryId": 1,
+        "price": 12500000
+      },
+      "userId": 1,
+      "id": 1
+    },
+    {
+      "product": {
+        "id": 2,
+        "title": "Samsung Galaxy S24 Ultra",
+        "imagesUrl": [
+          "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9",
+          "https://images.unsplash.com/photo-1598327105666-5b89351aff97",
+          "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd"
+        ],
+        "categoryId": 1,
+        "price": 11800000
+      },
+      "userId": 1,
+      "id": 2
+    }
+  ]
 }

@@ -12,6 +12,12 @@ export type Product = {
   price: number;
 };
 
+export type Wishlist = {
+  id: number;
+  product: Product;
+  userId: number;
+};
+
 export type User = {
   id: number;
   fullName: string;
