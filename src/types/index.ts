@@ -25,3 +25,7 @@ export type User = {
   password: string;
   role: "ADMIN" | "USER";
 };
+
+export type CartItem = Product & {
+  quantity: number;
+};

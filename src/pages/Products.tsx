@@ -3,6 +3,8 @@ import ProductCard from "@/components/shared/ProductCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BASE_URL } from "@/helpers";
+import { useCartContext } from "@/providers/CartProvider";
+import { useWishlistContext } from "@/providers/WishlistProvider";
 import type { Category, Product } from "@/types";
 import axios from "axios";
 import { Search } from "lucide-react";
@@ -17,6 +19,9 @@ function Products() {
   const [selectedCategoryId, setSelectedCategoryId] = useState<number | null>(
     null,
   );
+
+  const { addToWishlist, wishlist } = useWishlistContext();
+  const { addToCart } = useCartContext();
 
   useEffect(() => {
     getCategories();
@@ -139,6 +144,11 @@ function Products() {
                 categoryName={getCategoryName(item.categoryId)}
                 imageUrl={item.imagesUrl[0]}
                 price={item.price}
+                addToWishlist={() => addToWishlist(item)}
+                isLiked={
+                  wishlist.filter((w) => w.product.id == item.id).length > 0
+                }
+                addToCart={() => addToCart(item, 1)}
               />
             ))}
           </div>

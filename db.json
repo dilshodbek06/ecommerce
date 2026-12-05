@@ -348,6 +348,21 @@
       },
       "userId": 1,
       "id": 2
+    },
+    {
+      "product": {
+        "id": 4,
+        "title": "ASUS ROG Gaming Laptop",
+        "imagesUrl": [
+          "https://images.unsplash.com/photo-1603302576837-37561b2e2302",
+          "https://images.unsplash.com/photo-1593642632823-8f785ba67e45",
+          "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed"
+        ],
+        "categoryId": 2,
+        "price": 18500000
+      },
+      "userId": 1,
+      "id": 3
     }
   ]
 }

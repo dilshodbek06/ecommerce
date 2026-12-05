@@ -7,12 +7,14 @@ import { useEffect, useState } from "react";
 import type { Category, Product } from "@/types";
 import ProductCard from "./ProductCard";
 import { useWishlistContext } from "@/providers/WishlistProvider";
+import { useCartContext } from "@/providers/CartProvider";
 
 function HomeProducts() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
 
   const { addToWishlist, wishlist } = useWishlistContext();
+  const { addToCart } = useCartContext();
 
   useEffect(() => {
     getProducts();
@@ -72,6 +74,7 @@ function HomeProducts() {
               isLiked={
                 wishlist.filter((w) => w.product.id == item.id).length > 0
               }
+              addToCart={() => addToCart(item, 1)}
             />
           ))}
         </div>

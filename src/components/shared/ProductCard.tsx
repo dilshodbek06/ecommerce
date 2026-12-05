@@ -9,6 +9,7 @@ interface Props {
   id: number;
   isLiked: boolean;
   addToWishlist: () => void;
+  addToCart: () => void;
 }
 
 function ProductCard({
@@ -19,6 +20,7 @@ function ProductCard({
   id,
   isLiked,
   addToWishlist,
+  addToCart,
 }: Props) {
   return (
     <div className="w-full max-w-sm h-fit overflow-hidden rounded-2xl border border-gray-200 bg-white">
@@ -60,7 +62,10 @@ function ProductCard({
             {price.toLocaleString()} UZS
           </span>
 
-          <button className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 active:scale-95">
+          <button
+            onClick={addToCart}
+            className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 active:scale-95"
+          >
             <ShoppingCart size={18} />
           </button>
         </div>

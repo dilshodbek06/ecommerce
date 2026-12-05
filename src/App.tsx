@@ -12,30 +12,35 @@ import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
 import WishlistProvider from "./providers/WishlistProvider";
 import Wishlist from "./pages/Wishlist";
+import Cart from "./pages/Cart";
+import CartProvider from "./providers/CartProvider";
 
 function App() {
   return (
     <AuthProvider>
-      <WishlistProvider>
-        <Routes>
-          <Route path="/admin" element={<Admin />}>
-            {/* admin sahifalar */}
-            <Route path="categories" element={<AdminCategories />} />
-            <Route path="products" element={<AdminProducts />} />
-          </Route>
+      <CartProvider>
+        <WishlistProvider>
+          <Routes>
+            <Route path="/admin" element={<Admin />}>
+              {/* admin sahifalar */}
+              <Route path="categories" element={<AdminCategories />} />
+              <Route path="products" element={<AdminProducts />} />
+            </Route>
 
-          {/* users sahifalar */}
-          <Route path="/" element={<Home />} />
-          <Route path="/categories" element={<Categories />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/products/:id" element={<ProductDetail />} />
-          <Route path="/wishlist" element={<Wishlist />} />
-          {/* auth sahifalar */}
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-        </Routes>
-        <ToastContainer autoClose={3000} position="top-right" />
-      </WishlistProvider>
+            {/* users sahifalar */}
+            <Route path="/" element={<Home />} />
+            <Route path="/categories" element={<Categories />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/:id" element={<ProductDetail />} />
+            <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/cart" element={<Cart />} />
+            {/* auth sahifalar */}
+            <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+          </Routes>
+          <ToastContainer autoClose={3000} position="top-right" />
+        </WishlistProvider>
+      </CartProvider>
     </AuthProvider>
   );
 }

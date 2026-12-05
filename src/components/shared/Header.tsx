@@ -2,10 +2,12 @@ import { Heart, LogOut, Moon, Shield, ShoppingCart, User } from "lucide-react";
 import { Button } from "../ui/button";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuthContext } from "@/providers/AuthProvider";
+import { useCartContext } from "@/providers/CartProvider";
 
 function Header() {
   const { pathname } = useLocation();
   const { currentUser, isLogged } = useAuthContext();
+  const { cart } = useCartContext();
 
   const navigate = useNavigate();
 
@@ -50,10 +52,15 @@ function Header() {
               <Heart className="size-5" />
             </Button>
           </Link>
+          <Link to={"/cart"}>
+            <Button className={"relative"} size={"icon-lg"} variant={"ghost"}>
+              <ShoppingCart className="size-5" />
+              <div className="w-4 h-4 rounded-full flex items-center justify-center bg-orange-500 text-white absolute top-0 right-0 text-xs">
+                {cart.length}
+              </div>
+            </Button>
+          </Link>
 
-          <Button size={"icon-lg"} variant={"ghost"}>
-            <ShoppingCart className="size-5" />
-          </Button>
           {currentUser?.role === "ADMIN" && (
             <Link to={"/admin"}>
               <Button size={"icon-lg"} variant={"ghost"}>
